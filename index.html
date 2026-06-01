@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>120s Dumbbell Curl Challenge</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container">
+        <video id="webcam" autoplay playsinline></video>
+        <canvas id="output-canvas"></canvas>
+        
+        <div id="header-title">Dumbbell Challenge</div>
+        
+        <div id="score-box" class="overlay">Reps: <span id="score">0</span>/67</div>
+        <div id="timer-box" class="overlay">Time: <span id="timer">120</span>s</div>
+        
+        <div id="screen-msg">GO! 🔥</div>
+        
+        <button id="start-btn">START</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

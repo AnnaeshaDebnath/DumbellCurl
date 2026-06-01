@@ -1,0 +1,129 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    position: fixed;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+}
+
+#webcam {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#output-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+    transform: scaleX(-1);
+    pointer-events: none;
+}
+
+#header-title {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: calc(1.2rem + 1vw);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #ff3e3e;
+    text-shadow: 0 0 12px rgba(255, 62, 62, 0.8), 2px 2px 4px #000;
+    z-index: 10;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.overlay {
+    position: absolute;
+    top: 90px;
+    font-weight: bold;
+    font-size: calc(1.1rem + 0.8vw);
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    padding: 10px 20px;
+    border-radius: 8px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+#score-box {
+    left: 20px;
+    border-left: 5px solid #00ffcc;
+    color: #00ffcc;
+}
+
+#timer-box {
+    right: 20px;
+    border-right: 5px solid #ff3e3e;
+    color: #ff3e3e;
+}
+
+#start-btn {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 50px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(45deg, #ff3e3e, #ff0055);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px rgba(255, 62, 62, 0.5);
+    transition: transform 0.2s, opacity 0.2s;
+    z-index: 10;
+    letter-spacing: 1px;
+}
+
+#start-btn:hover { transform: translateX(-50%) scale(1.05); }
+#start-btn:disabled { opacity: 0.3; transform: translateX(-50%) scale(0.95); }
+
+#screen-msg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: calc(2.2rem + 3vw);
+    font-weight: 900;
+    text-align: center;
+    text-shadow: 3px 3px 12px #000;
+    display: none;
+    pointer-events: none;
+    width: 90%;
+    z-index: 10;
+}
+
+@media (max-width: 480px) {
+    #header-title { top: 15px; }
+    .overlay { top: 65px; padding: 6px 12px; }
+    #score-box { left: 15px; }
+    #timer-box { right: 15px; }
+    #start-btn { bottom: 30px; width: 80%; }
+}
